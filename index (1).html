@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Информатика, 3 класс — Форматирование текста. Инструменты форматирования (11.12.2026)</title>
+  <style>
+    :root {
+      --bg: #f0f9ff;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #e0f2fe;
+      --purple: #7c3aed;
+      --purple-light: #ede9fe;
+      --accent: #f59e0b;
+      --accent-light: #fef3c7;
+      --success: #15803d;
+      --success-light: #dcfce7;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --radius: 16px;
+      --shadow: 0 5px 18px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 17px;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    .lesson-header {
+      background: linear-gradient(135deg, #0284c7 0%, #4f46e5 55%, #7c3aed 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1.5px solid rgba(255, 255, 255, 0.36);
+      padding: 4px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .lesson-header h1 {
+      font-size: clamp(21px, 4.2vw, 28px);
+      line-height: 1.28;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .lesson-subtitle {
+      font-size: 15px;
+      color: #e0f2fe;
+    }
+
+    /* Progress bar */
+    .progress-wrapper {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      border: 2px solid #bae6fd;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 25%;
+      background: linear-gradient(90deg, #0284c7, #10b981);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 680px) {
+      .nav-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .tab-btn {
+      min-height: 54px;
+      padding: 10px 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn small {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .tab-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .tab-btn.active small {
+      color: var(--primary-dark);
+    }
+
+    .tab-btn.done {
+      border-color: #86efac;
+    }
+
+    /* Stage panels */
+    .stage-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .stage-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 2px solid #e2e8f0;
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      font-size: 20px;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      color: var(--text);
+      margin: 14px 0 8px;
+    }
+
+    .card p {
+      margin-bottom: 10px;
+    }
+
+    .card ul, .card ol {
+      padding-left: 24px;
+      margin-bottom: 12px;
+    }
+
+    .card li {
+      margin-bottom: 7px;
+    }
+
+    .callout {
+      background: var(--accent-light);
+      border-left: 5px solid var(--accent);
+      padding: 12px 15px;
+      border-radius: 10px;
+      margin: 12px 0;
+      font-size: 15px;
+    }
+
+    .callout-info {
+      background: var(--primary-light);
+      border-left: 5px solid var(--primary);
+      padding: 12px 15px;
+      border-radius: 10px;
+      margin: 12px 0;
+      font-size: 15px;
+    }
+
+    /* Mind Map */
+    .mindmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .mm-node {
+      min-height: 54px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+
+    .mm-node:hover, .mm-node.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .mm-detail-box {
+      background: #f8fafc;
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 10px;
+    }
+
+    .mm-detail-box h4 {
+      color: var(--primary-dark);
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+    }
+
+    th, td {
+      border: 1.5px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #e0f2fe;
+      font-weight: 700;
+      color: #0369a1;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* SVG stage */
+    .svg-stage {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      margin: 12px 0;
+      overflow-x: auto;
+    }
+
+    .svg-stage svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Toolbar Explorer & Mini Text Editor */
+    .toolbar-ribbon {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #e2e8f0;
+      padding: 12px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      margin: 12px 0;
+      align-items: center;
+    }
+
+    .tb-group {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      background: #ffffff;
+      padding: 5px 8px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      flex-wrap: wrap;
+    }
+
+    .tb-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .tb-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .tb-btn.active {
+      background: var(--primary);
+      border-color: var(--primary-dark);
+      color: #ffffff;
+    }
+
+    .color-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid rgba(15, 23, 42, 0.25);
+      display: inline-block;
+    }
+
+    .editor-paper {
+      background: #ffffff;
+      border: 2px solid #94a3b8;
+      border-radius: 12px;
+      padding: 22px 18px;
+      min-height: 115px;
+      margin: 12px 0;
+      box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .preview-text {
+      transition: all 0.2s ease;
+      word-break: break-word;
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 48px;
+      padding: 10px 20px;
+      border-radius: 12px;
+      border: none;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .stage-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    /* Practice Tasks */
+    .sort-item {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: var(--surface-alt);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sort-item-text {
+      font-weight: 700;
+      font-size: 15px;
+      flex: 1 1 250px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 40px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 2px solid #94a3b8;
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f172a;
+      flex-shrink: 0;
+    }
+
+    .sort-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .choice-pill {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .choice-pill.picked {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .mission-box {
+      background: #f0fdf4;
+      border: 2px solid #86efac;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    /* Inputs & Feedback */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .calc-field label {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      font-size: 16px;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .feedback-box {
+      margin-top: 12px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .feedback-box.ok {
+      display: block;
+      background: var(--success-light);
+      color: var(--success);
+      border: 2px solid #86efac;
+    }
+
+    .feedback-box.err {
+      display: block;
+      background: var(--danger-light);
+      color: var(--danger);
+      border: 2px solid #fca5a5;
+    }
+
+    /* Quiz */
+    .quiz-question {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: var(--surface-alt);
+    }
+
+    .quiz-question h4 {
+      font-size: 16px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 8px 12px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .option-label input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .q-explain {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .q-explain.correct {
+      display: block;
+      background: var(--success-light);
+      color: var(--success);
+    }
+
+    .q-explain.wrong {
+      display: block;
+      background: var(--danger-light);
+      color: var(--danger);
+    }
+
+    /* Result Certificate */
+    .result-card {
+      display: none;
+      border: 3px solid var(--primary);
+      border-radius: 18px;
+      padding: 22px;
+      background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+      margin-top: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .result-card.visible {
+      display: block;
+    }
+
+    .grade-badge {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 14px;
+      font-size: 23px;
+      font-weight: 800;
+      margin: 12px 0;
+    }
+
+    .grade-5 { background: #dcfce7; color: #15803d; border: 2px solid #22c55e; }
+    .grade-4 { background: #dbeafe; color: #1d4ed8; border: 2px solid #3b82f6; }
+    .grade-3 { background: #fef3c7; color: #b45309; border: 2px solid #f59e0b; }
+    .grade-2 { background: #fee2e2; color: #b91c1c; border: 2px solid #ef4444; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="lesson-header">
+      <div class="meta-badges">
+        <span class="badge">Предмет: Информатика</span>
+        <span class="badge">3 класс</span>
+        <span class="badge">Дата создания: 11.12.2026</span>
+        <span class="badge">Время: 45 минут</span>
+      </div>
+      <h1>Форматирование текста. Инструменты форматирования</h1>
+      <p class="lesson-subtitle">Увлекательный урок-мастерская: научись красиво оформлять тексты в текстовом редакторе, испытай живую панель инструментов, выполни 3 игры-тренажёра и получи оценку!</p>
+    </header>
+
+    <!-- Progress -->
+    <div class="progress-wrapper">
+      <div class="progress-top">
+        <span id="stageLabel">Этап 1 из 4: Что такое форматирование текста?</span>
+        <span id="progressPercent">25%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- Stage Navigation -->
+    <nav class="nav-tabs" aria-label="Этапы урока">
+      <button class="tab-btn active" data-stage="1" onclick="goToStage(1)">
+        <span>1. Что это такое?</span>
+        <small>Карта знаний (10 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="2" onclick="goToStage(2)">
+        <span>2. Инструменты</span>
+        <small>Живой редактор (12 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="3" onclick="goToStage(3)">
+        <span>3. Игры-тренажёры</span>
+        <small>3 задания (13 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="4" onclick="goToStage(4)">
+        <span>4. Проверка знаний</span>
+        <small>Тест и оценка (10 мин)</small>
+      </button>
+    </nav>
+
+    <!-- STAGE 1 -->
+    <section class="stage-panel active" id="stage-1">
+      <div class="card">
+        <h2>1. Что такое форматирование текста?</h2>
+        <p>Представь, что ты написал приглашение на школьный праздник. Если все буквы одинаковые, мелкие и чёрные, его скучно читать! Но стоит сделать заголовок <strong>крупным и цветным</strong>, выровнять его <strong>по центру</strong>, а дату выделить <strong>полужирным</strong> — и открытка сразу станет нарядной!</p>
+        <p><strong>Форматирование текста</strong> — это изменение <strong>внешнего вида</strong> текста (его «наряда»), при котором сами слова и смысл текста <strong>не меняются</strong>.</p>
+
+        <!-- SVG Mind Map -->
+        <div class="svg-stage">
+          <svg viewBox="0 0 760 225" width="760" height="225" role="img" aria-label="Ментальная карта инструментов форматирования текста">
+            <rect x="205" y="10" width="350" height="48" rx="14" fill="#0284c7"/>
+            <text x="380" y="32" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">ФОРМАТИРОВАНИЕ ТЕКСТА</text>
+            <text x="380" y="49" text-anchor="middle" fill="#e0f2fe" font-size="12">изменяем внешний вид (красоту) документа</text>
+
+            <line x1="270" y1="58" x2="105" y2="96" stroke="#64748b" stroke-width="2.2"/>
+            <line x1="345" y1="58" x2="290" y2="96" stroke="#64748b" stroke-width="2.2"/>
+            <line x1="415" y1="58" x2="475" y2="96" stroke="#64748b" stroke-width="2.2"/>
+            <line x1="490" y1="58" x2="655" y2="96" stroke="#64748b" stroke-width="2.2"/>
+
+            <rect x="20" y="96" width="170" height="44" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+            <text x="105" y="123" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="bold">Шрифт и размер</text>
+
+            <rect x="205" y="96" width="170" height="44" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+            <text x="290" y="123" text-anchor="middle" fill="#5b21b6" font-size="14" font-weight="bold">Начертание</text>
+
+            <rect x="390" y="96" width="170" height="44" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="475" y="123" text-anchor="middle" fill="#92400e" font-size="14" font-weight="bold">Цвет текста</text>
+
+            <rect x="575" y="96" width="165" height="44" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+            <text x="657" y="123" text-anchor="middle" fill="#14532d" font-size="14" font-weight="bold">Выравнивание</text>
+
+            <text x="105" y="164" text-anchor="middle" fill="#334155" font-size="12">• Рисунок букв</text>
+            <text x="105" y="182" text-anchor="middle" fill="#334155" font-size="12">(Arial, Times)</text>
+            <text x="105" y="200" text-anchor="middle" fill="#334155" font-size="12">• Размер (14, 18, 24)</text>
+
+            <text x="290" y="164" text-anchor="middle" fill="#334155" font-size="12" font-weight="bold">• Ж — Полужирный</text>
+            <text x="290" y="182" text-anchor="middle" fill="#334155" font-size="12" font-style="italic">• К — Курсив (наклон)</text>
+            <text x="290" y="200" text-anchor="middle" fill="#334155" font-size="12" text-decoration="underline">• Ч — Подчёркнутый</text>
+
+            <text x="475" y="164" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">• Красный, синий,</text>
+            <text x="475" y="182" text-anchor="middle" fill="#15803d" font-size="12" font-weight="bold">зелёный и др.</text>
+            <text x="475" y="200" text-anchor="middle" fill="#334155" font-size="12">• Кнопка с буквой А</text>
+
+            <text x="657" y="164" text-anchor="middle" fill="#334155" font-size="12">• По левому краю</text>
+            <text x="657" y="182" text-anchor="middle" fill="#334155" font-size="12">• По центру</text>
+            <text x="657" y="200" text-anchor="middle" fill="#334155" font-size="12">• По правому краю</text>
+          </svg>
+        </div>
+
+        <div class="callout-info">
+          <strong>Интерактивная карта знаний:</strong> нажимай на карточки ниже, чтобы узнать секреты каждого инструмента!
+        </div>
+
+        <div class="mindmap-grid" id="mindmapNodes">
+          <button class="mm-node selected" onclick="selectMindNode(0, this)">
+            <span>1. Шрифт и размер букв</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(1, this)">
+            <span>2. Начертание (Ж, К, Ч)</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(2, this)">
+            <span>3. Цвет и выравнивание</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(3, this)">
+            <span>4. Главное правило выделения!</span>
+            <span>&#9662;</span>
+          </button>
+        </div>
+
+        <div class="mm-detail-box" id="mmDetailBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>2. Не путай: Редактирование и Форматирование!</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Действие</th>
+                <th>Редактирование (меняем смысл)</th>
+                <th>Форматирование (меняем красоту)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Что изменяется?</strong></td>
+                <td>Сами буквы, слова и предложения</td>
+                <td>Только внешний вид (размер, цвет, наклон, положение)</td>
+              </tr>
+              <tr>
+                <td><strong>Примеры действий</strong></td>
+                <td>Исправить опечатку («собака» вместо «сабака»), дописать новое предложение, удалить лишнее слово</td>
+                <td>Сделать заголовок крупным и синим, выделить важное слово полужирным (<strong>Ж</strong>), поставить текст по центру</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <span></span>
+        <button class="btn btn-primary" onclick="goToStage(2)">Дальше: Этап 2 — Инструменты и живой редактор &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 2 -->
+    <section class="stage-panel" id="stage-2">
+      <div class="card">
+        <h2>1. Знакомимся с панелью инструментов форматирования</h2>
+        <p>Нажимай на кнопки этой панели текстового редактора, чтобы узнать название и назначение каждого значка:</p>
+
+        <div class="toolbar-ribbon" id="infoToolbar">
+          <button class="tb-btn active" onclick="showToolInfo(0, this)">Шрифт &#9662;</button>
+          <button class="tb-btn" onclick="showToolInfo(1, this)">Размер 14 &#9662;</button>
+          <button class="tb-btn" onclick="showToolInfo(2, this)"><strong>Ж</strong></button>
+          <button class="tb-btn" onclick="showToolInfo(3, this)"><em>К</em></button>
+          <button class="tb-btn" onclick="showToolInfo(4, this)"><u>Ч</u></button>
+          <button class="tb-btn" onclick="showToolInfo(5, this)"><span style="border-bottom:4px solid #dc2626; padding:0 3px;">А</span></button>
+          <button class="tb-btn" onclick="showToolInfo(6, this)">&#8801; По центру</button>
+        </div>
+
+        <div class="mm-detail-box" id="toolInfoBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>2. Интерактивная мастерская «Наряди объявление!»</h2>
+        <p>Попробуй сам поработать оформителем! Нажимай на кнопки панели инструментов и наблюдай, как прямо на глазах меняется текст на виртуальном листе бумаги:</p>
+
+        <div class="toolbar-ribbon">
+          <div class="tb-group">
+            <button class="tb-btn active" id="pgFont-sans" onclick="setPgFont('sans')">Обычный</button>
+            <button class="tb-btn" id="pgFont-serif" onclick="setPgFont('serif')" style="font-family: Georgia, serif;">Книжный</button>
+            <button class="tb-btn" id="pgFont-mono" onclick="setPgFont('mono')" style="font-family: monospace;">Печатный</button>
+          </div>
+          <div class="tb-group">
+            <button class="tb-btn" id="pgSize-16" onclick="setPgSize(16)">16 пт</button>
+            <button class="tb-btn active" id="pgSize-22" onclick="setPgSize(22)">22 пт</button>
+            <button class="tb-btn" id="pgSize-30" onclick="setPgSize(30)">30 пт</button>
+          </div>
+          <div class="tb-group">
+            <button class="tb-btn" id="pgBold" onclick="togglePg('bold')"><strong>Ж</strong></button>
+            <button class="tb-btn" id="pgItalic" onclick="togglePg('italic')"><em>К</em></button>
+            <button class="tb-btn" id="pgUnder" onclick="togglePg('under')"><u>Ч</u></button>
+          </div>
+          <div class="tb-group">
+            <button class="tb-btn active" id="pgCol-black" onclick="setPgColor('black', '#0f172a')"><span class="color-dot" style="background:#0f172a;"></span></button>
+            <button class="tb-btn" id="pgCol-blue" onclick="setPgColor('blue', '#1d4ed8')"><span class="color-dot" style="background:#1d4ed8;"></span></button>
+            <button class="tb-btn" id="pgCol-red" onclick="setPgColor('red', '#dc2626')"><span class="color-dot" style="background:#dc2626;"></span></button>
+            <button class="tb-btn" id="pgCol-green" onclick="setPgColor('green', '#15803d')"><span class="color-dot" style="background:#15803d;"></span></button>
+          </div>
+          <div class="tb-group">
+            <button class="tb-btn active" id="pgAl-left" onclick="setPgAlign('left')">Слева</button>
+            <button class="tb-btn" id="pgAl-center" onclick="setPgAlign('center')">По центру</button>
+            <button class="tb-btn" id="pgAl-right" onclick="setPgAlign('right')">Справа</button>
+          </div>
+        </div>
+
+        <div class="editor-paper">
+          <div id="pgPreview" class="preview-text" style="font-size: 22px; text-align: left; color: #0f172a;">
+            Приглашаем всех друзей на праздник Зимушки-Зимы!
+          </div>
+        </div>
+
+        <div class="callout" style="margin-bottom: 0;">
+          <strong>Золотое правило текстового редактора:</strong> если текст уже напечатан, то перед нажатием любой кнопки форматирования его нужно <strong>обязательно выделить</strong> мышкой (провести курсором с зажатой левой кнопкой).
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(1)">&larr; Назад к этапу 1</button>
+        <button class="btn btn-primary" onclick="goToStage(3)">Дальше: Этап 3 — Игры-тренажёры &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 3 -->
+    <section class="stage-panel" id="stage-3">
+      <!-- Game 1: Editing vs Formatting -->
+      <div class="card">
+        <h2>Игра 1. «Редактирование или Форматирование?»</h2>
+        <p>Прочитай каждое действие и выбери, что делает ученик — <strong>редактирует</strong> (меняет слова) или <strong>форматирует</strong> (меняет красоту):</p>
+        <div id="sortContainer"></div>
+        <button class="btn btn-primary" onclick="checkSortTask()">Проверить ответы</button>
+        <div class="feedback-box" id="sortFeedback"></div>
+      </div>
+
+      <!-- Game 2: Live Editor Challenge -->
+      <div class="card">
+        <h2>Игра 2. «Задание главного редактора!» (практика оформления)</h2>
+        <div class="mission-box">
+          <strong>Оформи заголовок «Зимняя сказка» точно по образцу:</strong>
+          <ul style="margin-top: 6px; margin-bottom: 0;">
+            <li>Размер шрифта — <strong>Большой (28 пт)</strong>;</li>
+            <li>Начертание — включить <strong>Полужирный (Ж)</strong> (курсив и подчёркивание не включать);</li>
+            <li>Цвет букв — <strong>Синий</strong>;</li>
+            <li>Выравнивание — <strong>По центру</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="toolbar-ribbon">
+          <div class="tb-group">
+            <button class="tb-btn active" id="mSize-16" onclick="setMission('size', 16)">16 пт</button>
+            <button class="tb-btn" id="mSize-22" onclick="setMission('size', 22)">22 пт</button>
+            <button class="tb-btn" id="mSize-28" onclick="setMission('size', 28)">28 пт</button>
+          </div>
+          <div class="tb-group">
+            <button class="tb-btn" id="mBold" onclick="toggleMission('bold')"><strong>Ж</strong></button>
+            <button class="tb-btn" id="mItalic" onclick="toggleMission('italic')"><em>К</em></button>
+            <button class="tb-btn" id="mUnder" onclick="toggleMission('under')"><u>Ч</u></button>
+          </div>
+          <div class="tb-group">
+            <button class="tb-btn active" id="mCol-black" onclick="setMission('color', 'black')"><span class="color-dot" style="background:#0f172a;"></span></button>
+            <button class="tb-btn" id="mCol-blue" onclick="setMission('color', 'blue')"><span class="color-dot" style="background:#1d4ed8;"></span></button>
+            <button class="tb-btn" id="mCol-red" onclick="setMission('color', 'red')"><span class="color-dot" style="background:#dc2626;"></span></button>
+            <button class="tb-btn" id="mCol-green" onclick="setMission('color', 'green')"><span class="color-dot" style="background:#15803d;"></span></button>
+          </div>
+          <div class="tb-group">
+            <button class="tb-btn active" id="mAl-left" onclick="setMission('align', 'left')">Слева</button>
+            <button class="tb-btn" id="mAl-center" onclick="setMission('align', 'center')">По центру</button>
+            <button class="tb-btn" id="mAl-right" onclick="setMission('align', 'right')">Справа</button>
+          </div>
+        </div>
+
+        <div class="editor-paper">
+          <div id="missionPreview" class="preview-text" style="font-size: 16px; text-align: left; color: #0f172a;">
+            Зимняя сказка
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="btn btn-success" onclick="checkMissionTask()">Проверить оформление</button>
+          <button class="btn btn-secondary" onclick="resetMission()">Сбросить</button>
+        </div>
+        <div class="feedback-box" id="missionFeedback"></div>
+      </div>
+
+      <!-- Game 3: Recognize Toolbar Icons -->
+      <div class="card">
+        <h2>Игра 3. «Узнай кнопку по значку!»</h2>
+        <p>Соедини каждый значок текстового редактора с его правильным действием:</p>
+        <div id="iconContainer"></div>
+        <button class="btn btn-primary" onclick="checkIconTask()">Проверить значки</button>
+        <div class="feedback-box" id="iconFeedback"></div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(2)">&larr; Назад к редактору</button>
+        <button class="btn btn-primary" onclick="goToStage(4)">Дальше: Этап 4 — Проверка знаний &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 4 -->
+    <section class="stage-panel" id="stage-4">
+      <div class="card">
+        <h2>Итоговая проверка знаний</h2>
+        <p>Ответь на 6 вопросов, чтобы проверить себя и получить школьную оценку за урок!</p>
+
+        <div class="calc-grid" style="margin-bottom: 16px;">
+          <div class="calc-field">
+            <label for="studentName">Твоё имя и фамилия (по желанию):</label>
+            <input type="text" id="studentName" class="text-input" placeholder="Например: Орлова Даша">
+          </div>
+          <div class="calc-field">
+            <label for="studentClass">Класс:</label>
+            <input type="text" id="studentClass" class="text-input" value="3 класс">
+          </div>
+        </div>
+
+        <div id="quizContainer"></div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;">
+          <button class="btn btn-success" onclick="gradeQuiz()">Проверить тест и узнать оценку!</button>
+          <button class="btn btn-secondary" onclick="resetQuiz()">Очистить ответы</button>
+        </div>
+
+        <!-- Result Screen -->
+        <div class="result-card" id="resultCard">
+          <h2>Твой результат за урок</h2>
+          <p><strong>Предмет:</strong> Информатика &bull; <span id="resClass">3 класс</span></p>
+          <p><strong>Тема урока:</strong> Форматирование текста. Инструменты форматирования</p>
+          <p><strong>Дата создания урока:</strong> 11.12.2026</p>
+          <p id="resStudentRow" style="display: none;"><strong>Ученик:</strong> <span id="resStudentName"></span></p>
+          <hr style="border: none; border-top: 2px solid #bae6fd; margin: 12px 0;">
+          <p><strong>Выполнение игр-тренажёров:</strong> <span id="resPracticeStatus">0 из 3 игр</span></p>
+          <p><strong>Результат итогового теста:</strong> <span id="resScoreText">0 из 6 (0%)</span></p>
+          <div id="resGradeBadge" class="grade-badge grade-5">Оценка: 5 (Отлично! Молодец!)</div>
+          <p style="font-size: 14px; color: #475569; margin-top: 8px;">Сделай скриншот этого окошка и отправь учителю для выставления оценки в журнал.</p>
+          <div style="margin-top: 14px;">
+            <button class="btn btn-primary" onclick="resetQuiz()">Пройти тест ещё раз</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(3)">&larr; Назад к играм</button>
+        <span></span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Stage Navigation
+    const stageTitles = {
+      1: "Этап 1 из 4: Что такое форматирование текста?",
+      2: "Этап 2 из 4: Панель инструментов и живой текстовый редактор",
+      3: "Этап 3 из 4: Игры-тренажёры (3 задания)",
+      4: "Этап 4 из 4: Итоговая проверка знаний и оценка"
+    };
+
+    function goToStage(num) {
+      document.querySelectorAll('.stage-panel').forEach(function(p) {
+        p.classList.remove('active');
+      });
+      document.getElementById('stage-' + num).classList.add('active');
+
+      document.querySelectorAll('.tab-btn').forEach(function(btn) {
+        var s = Number(btn.getAttribute('data-stage'));
+        btn.classList.toggle('active', s === num);
+        if (s < num) btn.classList.add('done');
+      });
+
+      document.getElementById('stageLabel').textContent = stageTitles[num];
+      document.getElementById('progressPercent').textContent = (num * 25) + '%';
+      document.getElementById('progressFill').style.width = (num * 25) + '%';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Stage 1: Mind Map Cards
+    const mindNodesData = [
+      {
+        title: "1. Шрифт (рисунок букв) и размер (кегль)",
+        body: "<p><strong>Шрифт</strong> — это внешний рисунок букв. Бывают строгие книжные шрифты (например, <em>Times New Roman</em>), ровные современные (<em>Arial</em>) и нарядные рукописные.</p><p><strong>Размер шрифта</strong> задаётся числом (12, 14, 18, 24...). Чем больше число — тем крупнее буквы!</p>"
+      },
+      {
+        title: "2. Начертание букв (Ж, К, Ч)",
+        body: "<p>Важные слова в тексте можно выделить с помощью трёх знаменитых кнопок:</p><ul><li><strong>Ж (Полужирный)</strong> — делает буквы толстыми и заметными;</li><li><em>К (Курсив)</em> — наклоняет буквы вправо, как в прописи;</li><li><u>Ч (Подчёркнутый)</u> — проводит аккуратную линию под словами.</li></ul>"
+      },
+      {
+        title: "3. Цвет символов и выравнивание абзаца",
+        body: "<ul><li><strong>Цвет текста</strong> (кнопка с буквой <strong>А</strong> и цветной полоской) позволяет раскрасить слова в любой цвет радуги.</li><li><strong>Выравнивание</strong> размещает строки <em>по левому краю</em> (обычный текст), <em>по центру</em> (заголовки и стихи) или <em>по правому краю</em> (подпись и дата письма).</li></ul>"
+      },
+      {
+        title: "4. Главное правило: сначала ВЫДЕЛИ, потом ФОРМАТИРУЙ!",
+        body: "<p>Если ты уже напечатал предложение, а потом захотел сделать одно слово красным или жирным, компьютер не знает, какое именно слово украшать. Поэтому <strong>сначала нужно выделить фрагмент текста мышкой</strong> (он подсветится синим фоном), и только потом нажать нужную кнопку на панели!</p>"
+      }
+    ];
+
+    function selectMindNode(index, btnEl) {
+      document.querySelectorAll('#mindmapNodes .mm-node').forEach(function(b) {
+        b.classList.remove('selected');
+      });
+      if (btnEl) btnEl.classList.add('selected');
+      var item = mindNodesData[index];
+      document.getElementById('mmDetailBox').innerHTML = "<h4>" + item.title + "</h4>" + item.body;
+    }
+
+    // Stage 2: Toolbar Explorer
+    const toolInfoList = [
+      { title: "Список «Шрифт» (гарнитура)", body: "<p>Позволяет выбрать стиль (рисунок) букв: <span style='font-family:sans-serif;'>Обычный (Arial)</span>, <span style='font-family:Georgia,serif;'>Книжный (Times)</span> или <span style='font-family:monospace;'>Печатный</span>.</p>" },
+      { title: "Список «Размер шрифта»", body: "<p>Меняет высоту букв в пунктах (пт). Для обычного рассказа берут <strong>14 пт</strong>, а для главного заголовка — <strong>20–28 пт</strong>.</p>" },
+      { title: "Кнопка «Ж» — Полужирное начертание", body: "<p>Делает выделенные буквы толстыми и яркими: <strong>Внимание! Завтра праздник!</strong> (В английских программах на этой кнопке буква <strong>B</strong>).</p>" },
+      { title: "Кнопка «К» — Курсив (наклонный шрифт)", body: "<p>Наклоняет буквы вправо: <em>Красивое наклонное слово</em>. Удобно для загадок, названий и цитат. (В английских программах буква <em>I</em>).</p>" },
+      { title: "Кнопка «Ч» — Подчёркивание", body: "<p>Проводит черту под текстом: <u>Не забудь принести краски!</u> (В английских программах буква <u>U</u>).</p>" },
+      { title: "Кнопка «А» с цветной полоской — Цвет текста", body: "<p>Меняет цвет букв: <span style='color:#1d4ed8; font-weight:700;'>синий</span>, <span style='color:#dc2626; font-weight:700;'>красный</span>, <span style='color:#15803d; font-weight:700;'>зелёный</span> и другие цвета.</p>" },
+      { title: "Кнопки «Выравнивание абзаца»", body: "<p>Помогают ровно расположить строки на листе: <strong>по левому краю</strong> (обычный текст), <strong>по центру</strong> (заголовки) или <strong>по правому краю</strong> (подпись в письме).</p>" }
+    ];
+
+    function showToolInfo(idx, btnEl) {
+      document.querySelectorAll('#infoToolbar .tb-btn').forEach(function(b) {
+        b.classList.remove('active');
+      });
+      if (btnEl) btnEl.classList.add('active');
+      var t = toolInfoList[idx];
+      document.getElementById('toolInfoBox').innerHTML = "<h4>" + t.title + "</h4>" + t.body;
+    }
+
+    // Stage 2: Live Playground
+    const pgState = { font: 'sans', size: 22, bold: false, italic: false, under: false, colorKey: 'black', colorHex: '#0f172a', align: 'left' };
+
+    function renderPlayground() {
+      var el = document.getElementById('pgPreview');
+      el.style.fontFamily = pgState.font === 'serif' ? 'Georgia, "Times New Roman", serif' : (pgState.font === 'mono' ? 'ui-monospace, Consolas, monospace' : 'inherit');
+      el.style.fontSize = pgState.size + 'px';
+      el.style.fontWeight = pgState.bold ? '800' : '400';
+      el.style.fontStyle = pgState.italic ? 'italic' : 'normal';
+      el.style.textDecoration = pgState.under ? 'underline' : 'none';
+      el.style.color = pgState.colorHex;
+      el.style.textAlign = pgState.align;
+
+      ['sans', 'serif', 'mono'].forEach(function(f) { document.getElementById('pgFont-' + f).classList.toggle('active', pgState.font === f); });
+      [16, 22, 30].forEach(function(s) { document.getElementById('pgSize-' + s).classList.toggle('active', pgState.size === s); });
+      document.getElementById('pgBold').classList.toggle('active', pgState.bold);
+      document.getElementById('pgItalic').classList.toggle('active', pgState.italic);
+      document.getElementById('pgUnder').classList.toggle('active', pgState.under);
+      ['black', 'blue', 'red', 'green'].forEach(function(c) { document.getElementById('pgCol-' + c).classList.toggle('active', pgState.colorKey === c); });
+      ['left', 'center', 'right'].forEach(function(a) { document.getElementById('pgAl-' + a).classList.toggle('active', pgState.align === a); });
+    }
+
+    function setPgFont(f) { pgState.font = f; renderPlayground(); }
+    function setPgSize(s) { pgState.size = s; renderPlayground(); }
+    function togglePg(prop) { pgState[prop] = !pgState[prop]; renderPlayground(); }
+    function setPgColor(k, hex) { pgState.colorKey = k; pgState.colorHex = hex; renderPlayground(); }
+    function setPgAlign(a) { pgState.align = a; renderPlayground(); }
+
+    // Stage 3 — Game 1: Editing vs Formatting
+    const sortItemsData = [
+      { id: 0, text: "Покрасить заголовок сказки в ярко-синий цвет", type: "fmt" },
+      { id: 1, text: "Исправить ошибку в слове «карова» на «корова»", type: "edit" },
+      { id: 2, text: "Выровнять название стихотворения точно по центру листа", type: "fmt" },
+      { id: 3, text: "Дописать ещё два новых предложения в конце рассказа", type: "edit" },
+      { id: 4, text: "Сделать важное слово полужирным (Ж) и увеличить его размер до 24", type: "fmt" },
+      { id: 5, text: "Удалить лишнее повторяющееся слово клавишей Backspace", type: "edit" }
+    ];
+    const userSortAnswers = {};
+    let practiceSolved = [false, false, false];
+
+    function renderSortTask() {
+      var container = document.getElementById('sortContainer');
+      container.innerHTML = sortItemsData.map(function(item) {
+        return '<div class="sort-item">' +
+          '<div class="sort-item-text">' + item.text + '</div>' +
+          '<div class="sort-btns">' +
+            '<button class="choice-pill" id="sort-' + item.id + '-edit" onclick="pickSort(' + item.id + ', \'edit\')">Редактирование</button>' +
+            '<button class="choice-pill" id="sort-' + item.id + '-fmt" onclick="pickSort(' + item.id + ', \'fmt\')">Форматирование</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function pickSort(id, val) {
+      userSortAnswers[id] = val;
+      document.getElementById('sort-' + id + '-edit').classList.toggle('picked', val === 'edit');
+      document.getElementById('sort-' + id + '-fmt').classList.toggle('picked', val === 'fmt');
+    }
+
+    function checkSortTask() {
+      var fb = document.getElementById('sortFeedback');
+      if (Object.keys(userSortAnswers).length < sortItemsData.length) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Выбери ответ для всех 6 действий!";
+        return;
+      }
+      var correct = 0;
+      sortItemsData.forEach(function(item) {
+        if (userSortAnswers[item.id] === item.type) correct++;
+      });
+      if (correct === sortItemsData.length) {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Умница! Все 6 действий определены правильно (6 из 6)! Ты отлично отличаешь редактирование от форматирования!";
+        practiceSolved[0] = true;
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = "Верно " + correct + " из 6. Вспомни: исправляем, дописываем и удаляем слова — это редактирование; меняем цвет, размер, жирность и центр — это форматирование.";
+      }
+    }
+
+    // Stage 3 — Game 2: Live Editor Challenge
+    const mColors = { black: '#0f172a', blue: '#1d4ed8', red: '#dc2626', green: '#15803d' };
+    let mState = { size: 16, bold: false, italic: false, under: false, color: 'black', align: 'left' };
+
+    function renderMission() {
+      var el = document.getElementById('missionPreview');
+      el.style.fontSize = mState.size + 'px';
+      el.style.fontWeight = mState.bold ? '800' : '400';
+      el.style.fontStyle = mState.italic ? 'italic' : 'normal';
+      el.style.textDecoration = mState.under ? 'underline' : 'none';
+      el.style.color = mColors[mState.color];
+      el.style.textAlign = mState.align;
+
+      [16, 22, 28].forEach(function(s) { document.getElementById('mSize-' + s).classList.toggle('active', mState.size === s); });
+      document.getElementById('mBold').classList.toggle('active', mState.bold);
+      document.getElementById('mItalic').classList.toggle('active', mState.italic);
+      document.getElementById('mUnder').classList.toggle('active', mState.under);
+      ['black', 'blue', 'red', 'green'].forEach(function(c) { document.getElementById('mCol-' + c).classList.toggle('active', mState.color === c); });
+      ['left', 'center', 'right'].forEach(function(a) { document.getElementById('mAl-' + a).classList.toggle('active', mState.align === a); });
+    }
+
+    function setMission(prop, val) {
+      mState[prop] = val;
+      document.getElementById('missionFeedback').className = "feedback-box";
+      renderMission();
+    }
+
+    function toggleMission(prop) {
+      mState[prop] = !mState[prop];
+      document.getElementById('missionFeedback').className = "feedback-box";
+      renderMission();
+    }
+
+    function resetMission() {
+      mState = { size: 16, bold: false, italic: false, under: false, color: 'black', align: 'left' };
+      document.getElementById('missionFeedback').className = "feedback-box";
+      renderMission();
+    }
+
+    function checkMissionTask() {
+      var fb = document.getElementById('missionFeedback');
+      var errs = [];
+      if (mState.size !== 28) errs.push("выбери размер 28 пт");
+      if (!mState.bold || mState.italic || mState.under) errs.push("включи только Полужирный (Ж), без К и Ч");
+      if (mState.color !== 'blue') errs.push("выбери синий цвет");
+      if (mState.align !== 'center') errs.push("выровняй по центру");
+
+      if (errs.length === 0) {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Браво! Заголовок «Зимняя сказка» оформлен идеально: 28 пт, полужирный (Ж), синий цвет и по центру! Игра 2 пройдена!";
+        practiceSolved[1] = true;
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = "Почти готово! Осталось поправить: " + errs.join("; ") + ".";
+      }
+    }
+
+    // Stage 3 — Game 3: Recognize Toolbar Icons
+    const iconItemsData = [
+      { id: 0, badge: '<strong>Ж</strong>', label: 'Кнопка с толстой буквой Ж', ans: 'bold' },
+      { id: 1, badge: '<em>К</em>', label: 'Кнопка с наклонной буквой К', ans: 'italic' },
+      { id: 2, badge: '<u>Ч</u>', label: 'Кнопка с подчёркнутой буквой Ч', ans: 'under' },
+      { id: 3, badge: '<span style="border-bottom:4px solid #dc2626;">А</span>', label: 'Буква А с цветной полоской снизу', ans: 'color' },
+      { id: 4, badge: '&#8801;', label: 'Ровные строчки посередине', ans: 'align' }
+    ];
+    const userIcons = {};
+
+    function renderIconTask() {
+      var container = document.getElementById('iconContainer');
+      container.innerHTML = iconItemsData.map(function(item) {
+        return '<div class="sort-item">' +
+          '<div class="sort-item-text"><span class="icon-badge">' + item.badge + '</span><span>' + item.label + '</span></div>' +
+          '<div class="sort-btns">' +
+            '<button class="choice-pill" id="ic-' + item.id + '-bold" onclick="pickIcon(' + item.id + ', \'bold\')">Полужирный</button>' +
+            '<button class="choice-pill" id="ic-' + item.id + '-italic" onclick="pickIcon(' + item.id + ', \'italic\')">Курсив</button>' +
+            '<button class="choice-pill" id="ic-' + item.id + '-under" onclick="pickIcon(' + item.id + ', \'under\')">Подчёркнутый</button>' +
+            '<button class="choice-pill" id="ic-' + item.id + '-color" onclick="pickIcon(' + item.id + ', \'color\')">Цвет букв</button>' +
+            '<button class="choice-pill" id="ic-' + item.id + '-align" onclick="pickIcon(' + item.id + ', \'align\')">Выравнивание</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function pickIcon(id, val) {
+      userIcons[id] = val;
+      ['bold', 'italic', 'under', 'color', 'align'].forEach(function(k) {
+        document.getElementById('ic-' + id + '-' + k).classList.toggle('picked', val === k);
+      });
+    }
+
+    function checkIconTask() {
+      var fb = document.getElementById('iconFeedback');
+      if (Object.keys(userIcons).length < iconItemsData.length) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Выбери название для всех 5 значков!";
+        return;
+      }
+      var correct = 0;
+      iconItemsData.forEach(function(item) {
+        if (userIcons[item.id] === item.ans) correct++;
+      });
+      if (correct === iconItemsData.length) {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Превосходно! Все 5 значков панели форматирования названы точно (5 из 5)!";
+        practiceSolved[2] = true;
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = "Верно " + correct + " из 5. Проверь: Ж — полужирный, К — курсив, Ч — подчёркнутый, А с полоской — цвет букв, полоски — выравнивание.";
+      }
+    }
+
+    // Stage 4: Quiz Data (6 questions, 3rd grade)
+    const quizData = [
+      {
+        type: "single",
+        q: "1. Что такое форматирование текста?",
+        options: [
+          "Исправление орфографических ошибок в словах",
+          "Изменение внешнего вида текста (шрифта, размера, цвета, выравнивания) без изменения смысла",
+          "Полное удаление всего текста с экрана",
+          "Печать текста на бумаге с помощью принтера"
+        ],
+        answer: 1,
+        explain: "Форматирование делает текст красивым и удобным для чтения, меняя только его внешний вид."
+      },
+      {
+        type: "single",
+        q: "2. Какая кнопка на панели инструментов делает выделенные буквы наклонными (курсивом)?",
+        options: [
+          "Кнопка Ж",
+          "Кнопка К",
+          "Кнопка Ч",
+          "Кнопка А с цветной полоской"
+        ],
+        answer: 1,
+        explain: "Кнопка К (Курсив) наклоняет буквы вправо, Ж делает их полужирными, а Ч — подчёркнутыми."
+      },
+      {
+        type: "single",
+        q: "3. Какое выравнивание обычно используют для красивого оформления главного ЗАГОЛОВКА рассказа или приглашения?",
+        options: [
+          "По центру",
+          "По правому краю",
+          "Только по нижнему краю",
+          "Заголовки не выравнивают"
+        ],
+        answer: 0,
+        explain: "Заголовки и названия сказок принято располагать по центру страницы."
+      },
+      {
+        type: "multi",
+        q: "4. Выбери ДВА действия, которые относятся именно к ФОРМАТИРОВАНИЮ текста:",
+        options: [
+          "Увеличить размер букв заголовка с 14 до 24",
+          "Раскрасить важное слово в красный цвет",
+          "Заменить ошибочную букву «а» на «о» в слове",
+          "Дописать в конец рассказа новое предложение"
+        ],
+        answers: [0, 1],
+        explain: "Размер и цвет меняют внешний вид (форматирование), а замена букв и дописывание слов — это редактирование."
+      },
+      {
+        type: "single",
+        q: "5. Зачем на панели инструментов нужна кнопка «Ч» с чертой снизу?",
+        options: [
+          "Чтобы сделать текст чёрного цвета",
+          "Чтобы провести под выделенными словами аккуратную линию (подчеркнуть их)",
+          "Чтобы стереть выделенное слово",
+          "Чтобы перенести строку вниз"
+        ],
+        answer: 1,
+        explain: "Кнопка Ч (подчёркнутое начертание) подчёркивает выделенный фрагмент текста."
+      },
+      {
+        type: "text",
+        q: "6. Вспомни золотое правило редактора и допиши одно слово: «Чтобы изменить цвет или размер уже напечатанного слова, его нужно сначала ... мышкой».",
+        validAnswers: ["выделить", "выделять"],
+        explain: "Правильный ответ — ВЫДЕЛИТЬ! Сначала выделяем нужный фрагмент, и только потом нажимаем кнопку форматирования."
+      }
+    ];
+
+    function renderQuiz() {
+      var container = document.getElementById('quizContainer');
+      container.innerHTML = quizData.map(function(item, idx) {
+        var inputsHtml = "";
+        if (item.type === "single") {
+          inputsHtml = item.options.map(function(opt, oIdx) {
+            return '<label class="option-label">' +
+              '<input type="radio" name="q_' + idx + '" value="' + oIdx + '">' +
+              '<span>' + opt + '</span>' +
+            '</label>';
+          }).join('');
+        } else if (item.type === "multi") {
+          inputsHtml = item.options.map(function(opt, oIdx) {
+            return '<label class="option-label">' +
+              '<input type="checkbox" name="q_' + idx + '" value="' + oIdx + '">' +
+              '<span>' + opt + '</span>' +
+            '</label>';
+          }).join('');
+        } else if (item.type === "text") {
+          inputsHtml = '<input type="text" id="q_txt_' + idx + '" class="text-input" placeholder="Напиши одно слово...">';
+        }
+        return '<div class="quiz-question" id="q_block_' + idx + '">' +
+          '<h4>' + item.q + '</h4>' +
+          inputsHtml +
+          '<div class="q-explain" id="q_exp_' + idx + '"></div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function gradeQuiz() {
+      var score = 0;
+
+      quizData.forEach(function(item, idx) {
+        var expEl = document.getElementById('q_exp_' + idx);
+        var isCorrect = false;
+
+        if (item.type === "single") {
+          var checked = document.querySelector('input[name="q_' + idx + '"]:checked');
+          if (checked && Number(checked.value) === item.answer) {
+            isCorrect = true;
+          }
+        } else if (item.type === "multi") {
+          var checkedNodes = Array.prototype.slice.call(document.querySelectorAll('input[name="q_' + idx + '"]:checked'));
+          var vals = checkedNodes.map(function(n) { return Number(n.value); }).sort(function(a, b) { return a - b; });
+          var expected = item.answers.slice().sort(function(a, b) { return a - b; });
+          if (vals.length === expected.length && vals.every(function(v, i) { return v === expected[i]; })) {
+            isCorrect = true;
+          }
+        } else if (item.type === "text") {
+          var raw = (document.getElementById('q_txt_' + idx).value || "").trim().toLowerCase();
+          if (item.validAnswers.indexOf(raw) !== -1) {
+            isCorrect = true;
+          }
+        }
+
+        if (isCorrect) {
+          score++;
+          expEl.className = "q-explain correct";
+          expEl.innerHTML = "<strong>Правильно!</strong> " + item.explain;
+        } else {
+          expEl.className = "q-explain wrong";
+          expEl.innerHTML = "<strong>Не совсем так.</strong> " + item.explain;
+        }
+      });
+
+      var total = quizData.length;
+      var pct = Math.round((score / total) * 100);
+      var gradeText = "";
+      var gradeClass = "";
+
+      if (pct >= 83) {
+        gradeText = "Оценка: 5 (Отлично! Молодец!)";
+        gradeClass = "grade-5";
+      } else if (pct >= 66) {
+        gradeText = "Оценка: 4 (Хорошо!)";
+        gradeClass = "grade-4";
+      } else if (pct >= 50) {
+        gradeText = "Оценка: 3 (Старайся ещё!)";
+        gradeClass = "grade-3";
+      } else {
+        gradeText = "Оценка: 2 (Повтори урок и попробуй снова)";
+        gradeClass = "grade-2";
+      }
+
+      var sName = document.getElementById('studentName').value.trim();
+      var sClass = document.getElementById('studentClass').value.trim() || "3 класс";
+      var practiceCount = practiceSolved.filter(Boolean).length;
+
+      document.getElementById('resClass').textContent = sClass;
+      if (sName) {
+        document.getElementById('resStudentName').textContent = sName;
+        document.getElementById('resStudentRow').style.display = "block";
+      } else {
+        document.getElementById('resStudentRow').style.display = "none";
+      }
+
+      document.getElementById('resPracticeStatus').textContent = practiceCount + " из 3 игр выполнено";
+      document.getElementById('resScoreText').textContent = score + " из " + total + " баллов (" + pct + "%)";
+
+      var badge = document.getElementById('resGradeBadge');
+      badge.textContent = gradeText;
+      badge.className = "grade-badge " + gradeClass;
+
+      var resCard = document.getElementById('resultCard');
+      resCard.classList.add('visible');
+      resCard.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetQuiz() {
+      renderQuiz();
+      document.getElementById('resultCard').classList.remove('visible');
+    }
+
+    // Initialize interactive blocks on load
+    selectMindNode(0, document.querySelector('#mindmapNodes .mm-node'));
+    showToolInfo(0, document.querySelector('#infoToolbar .tb-btn'));
+    renderPlayground();
+    renderSortTask();
+    renderMission();
+    renderIconTask();
+    renderQuiz();
+  </script>
+</body>
+</html>
